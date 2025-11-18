@@ -37,7 +37,6 @@ app.use('/api/message',      require('./routes/messages'));
 app.use('/api/notification', require('./routes/notification'));
 app.use('/api/weather',      require('./routes/weather'));
 app.use('/api/feedback',     require('./routes/feedback'));
-app.use('/api/gallery',      require('./routes/gallery'));
 app.use('/api/admin',        require('./routes/admin'));
 
 app.get('/api/healthz', (req, res) => res.send('OK'));
