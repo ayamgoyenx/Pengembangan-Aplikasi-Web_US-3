@@ -7,19 +7,39 @@ const express = require('express');
 const cors = require('cors');
 const connectDB = require('./config/db');
 const passport = require('passport');
-
-connectDB();
-
+const express = require("express");
+const cors = require("cors");
 const app = express();
 
-app.set('trust proxy', true);
+// --- CORS SETUP ---
+const allowedOrigins = [
+  "http://localhost:3000",
+  "https://ini-bisa-91zz.vercel.app", // frontend kamu di Vercel
+];
 
 app.use(
   cors({
-    origin: true, // nanti bisa diganti process.env.FRONTEND_URL
+    origin: function (origin, callback) {
+      // allow non-browser clients (postman/curl) yang nggak ada origin
+      if (!origin) return callback(null, true);
+      if (allowedOrigins.includes(origin)) {
+        return callback(null, true);
+      }
+      return callback(new Error("Not allowed by CORS"));
+    },
     credentials: true,
   })
 );
+
+// supaya preflight OPTIONS ke semua route di-handle
+app.options("*", cors());
+
+// --- BODY PARSER ---
+app.use(express.json());
+
+
+app.set('trust proxy', true);
+
 
 app.use(express.json({ limit: '5mb' }));
 app.use(express.urlencoded({ extended: true }));
