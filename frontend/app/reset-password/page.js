@@ -1,29 +1,23 @@
 "use client";
 
-import { useState, Suspense } from "react";
+import { Suspense, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL ;
+const API_URL = process.env.NEXT_PUBLIC_API_URL;
 
 function ResetPasswordContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const [step, setStep] = useState("forgot"); // 'forgot' atau 'reset'
+
+  const token = searchParams.get("token") || "";
+  const userId = searchParams.get("id") || "";
+  const [step, setStep] = useState(token && userId ? "reset" : "forgot"); // 'forgot' atau 'reset'
   const [username, setUsername] = useState("");
-  const [token, setToken] = useState(searchParams.get("token") || "");
-  const [userId, setUserId] = useState(searchParams.get("id") || "");
   const [newPassword, setNewPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
-
-  // Jika ada token & id di URL, langsung ke step reset
-  useState(() => {
-    if (token && userId) {
-      setStep("reset");
-    }
-  }, []);
 
   async function handleForgotPassword(e) {
     e.preventDefault();
@@ -106,7 +100,13 @@ function ResetPasswordContent() {
       <div className="auth-card login-card">
         <div className="auth-left">
           <div className="auth-image-placeholder">
-            <div style={{fontSize: '80px', textAlign: 'center', marginTop: '40%'}}>
+            <div
+              style={{
+                fontSize: "80px",
+                textAlign: "center",
+                marginTop: "40%",
+              }}
+            >
               🔑 🔐
             </div>
           </div>
@@ -125,7 +125,8 @@ function ResetPasswordContent() {
           {step === "forgot" ? (
             <form className="auth-form" onSubmit={handleForgotPassword}>
               <p style={{ marginBottom: "1rem", fontSize: "14px" }}>
-                Masukkan username/email Anda. Kami akan mengirimkan link reset password.
+                Masukkan username/email Anda. Kami akan mengirimkan link reset
+                password.
               </p>
 
               <label className="auth-label">
@@ -215,7 +216,15 @@ function ResetPasswordContent() {
 
 export default function ResetPasswordPage() {
   return (
-    <Suspense fallback={<div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', minHeight: '100vh' }}>Loading...</div>}>
+    <Suspense
+      fallback={
+        <div className="auth-bg">
+          <div className="auth-card login-card">
+            <p>Memuat halaman reset password...</p>
+          </div>
+        </div>
+      }
+    >
       <ResetPasswordContent />
     </Suspense>
   );
