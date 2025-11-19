@@ -3,6 +3,7 @@
 # Little Garden
 
 ## Link Website : https://ini-bisa-91zz.vercel.app/
+## Link Video   : https://youtu.be/s0ScbBzwlkE?si=YGVmpE8K7MBbIves
 
 ## Nama Kelompok & Anggota
 - **Kelompok 9** 
